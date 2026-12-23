@@ -556,8 +556,8 @@ a{color:var(--verde)}
       <div class="card-header">
         <div class="card-icon" style="background:#E7F3FF;font-size:20px">📘</div>
         <div>
-          <div class="card-title">Facebook · Qué Pasa Media</div>
-          <div class="card-subtitle">Post descriptivo con hashtags · Tono informativo y cercano</div>
+          <div class="card-title">Facebook · Qué Pasa Media (logo azul)</div>
+          <div class="card-subtitle">Lo esencial de la nota + invitación a leer el artículo</div>
         </div>
         <button class="btn btn-outline btn-sm" style="margin-left:auto" onclick="regenerateSocial('fb')">✨ Regenerar</button>
       </div>
@@ -565,10 +565,32 @@ a{color:var(--verde)}
         style="width:100%;min-height:130px;padding:14px;border:1px solid var(--border-dark);border-radius:var(--radius);font-size:14px;line-height:1.7;font-family:'DM Sans',sans-serif;color:var(--text);background:var(--bg);outline:none;resize:vertical"
         placeholder="Copy de Facebook..."></textarea>
       <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px">
-        <span style="font-size:12px;color:var(--text-muted)">Incluye <strong>#TierraViva</strong> · Recomendado: 150–250 caracteres + hashtags</span>
+        <span style="font-size:12px;color:var(--text-muted)">Incluye <strong>#TierraViva</strong> · Lo esencial + invitación a leer el artículo</span>
         <div style="display:flex;align-items:center;gap:10px">
           <span style="font-size:12px;color:var(--text-muted)" id="count-fb">0 caracteres</span>
           <button class="btn btn-outline btn-sm" onclick="copyText(document.getElementById('copy-fb').value,'btn-fb')" id="btn-fb">📋 Copiar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- FACEBOOK CARD 2 -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon" style="background:#E7F3FF;font-size:20px">📘</div>
+        <div>
+          <div class="card-title">Facebook · Qué Pasa (logo rojo)</div>
+          <div class="card-subtitle">Lo esencial de la nota + invitación a leer el artículo</div>
+        </div>
+        <button class="btn btn-outline btn-sm" style="margin-left:auto" onclick="regenerateSocial('fb2')">✨ Regenerar</button>
+      </div>
+      <textarea id="copy-fb2" oninput="updateCount(this,'count-fb2')"
+        style="width:100%;min-height:130px;padding:14px;border:1px solid var(--border-dark);border-radius:var(--radius);font-size:14px;line-height:1.7;font-family:'DM Sans',sans-serif;color:var(--text);background:var(--bg);outline:none;resize:vertical"
+        placeholder="Copy de Facebook..."></textarea>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px">
+        <span style="font-size:12px;color:var(--text-muted)">Incluye <strong>#TierraViva</strong> · Lo esencial + invitación a leer el artículo</span>
+        <div style="display:flex;align-items:center;gap:10px">
+          <span style="font-size:12px;color:var(--text-muted)" id="count-fb2">0 caracteres</span>
+          <button class="btn btn-outline btn-sm" onclick="copyText(document.getElementById('copy-fb2').value,'btn-fb2')" id="btn-fb2">📋 Copiar</button>
         </div>
       </div>
     </div>
@@ -669,10 +691,17 @@ a{color:var(--verde)}
     <div class="card-header"><div class="card-icon blue">&#128227;</div><div><div class="card-title">Copies para redes</div><div class="card-subtitle">Listos para copiar y pegar en tu aplicaci&oacute;n de redes</div></div></div>
       <div style="margin-bottom:16px">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
-          <span style="font-size:12px;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:.08em">Facebook</span>
+          <span style="font-size:12px;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:.08em">Facebook · Qué Pasa Media (logo azul)</span>
           <button class="btn btn-outline btn-sm" id="btn-end-fb" onclick="copyText(document.getElementById('end-copy-fb').value,'btn-end-fb')">&#128203; Copiar</button>
         </div>
         <textarea id="end-copy-fb" style="width:100%;min-height:110px;padding:14px;border:1px solid var(--border-dark);border-radius:var(--radius);font-size:14px;line-height:1.7;font-family:'DM Sans',sans-serif;color:var(--text);background:var(--bg);outline:none;resize:vertical" placeholder="Copy de Facebook..."></textarea>
+      </div>
+      <div style="margin-bottom:16px">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+          <span style="font-size:12px;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:.08em">Facebook · Qué Pasa (logo rojo)</span>
+          <button class="btn btn-outline btn-sm" id="btn-end-fb2" onclick="copyText(document.getElementById('end-copy-fb2').value,'btn-end-fb2')">&#128203; Copiar</button>
+        </div>
+        <textarea id="end-copy-fb2" style="width:100%;min-height:110px;padding:14px;border:1px solid var(--border-dark);border-radius:var(--radius);font-size:14px;line-height:1.7;font-family:'DM Sans',sans-serif;color:var(--text);background:var(--bg);outline:none;resize:vertical" placeholder="Copy de Facebook..."></textarea>
       </div>
       <div style="margin-bottom:16px">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
@@ -700,7 +729,7 @@ a{color:var(--verde)}
 function D(s){return decodeURIComponent(atob(s).split('').map(c=>'%'+('00'+c.charCodeAt(0).toString(16)).slice(-2)).join(''));}
 
 // Spanish string constants — base64 encoded so JS source is pure ASCII
-const SYSTEM_PROMPT = D("RXJlcyBlbCByZWRhY3RvciBkZSBsYSBzZWNjacOzbiBkZSBBZ3JpY3VsdHVyYSBkZSBRdcOpIFBhc2EgTWVkaWEgKHF1ZXBhc2FtZWRpYS5jb20pLCBlbCBwcmluY2lwYWwgbWVkaW8gZW4gZXNwYcOxb2wgcGFyYSBsYSBjb211bmlkYWQgaGlzcGFuYSBkZSBDYXJvbGluYSBkZWwgTm9ydGUuCgpHVcONQSBFRElUT1JJQUwgQ09NUExFVEE6ClZPWiBZIFRPTk86IEFtaWdvIGluZm9ybWFkbyBxdWUgZXhwbGljYSwgbm8gZXhwZXJ0byBxdWUgYWxlY2Npb25hLiBDw6FsaWRvLCBkaXJlY3RvLCBwcsOhY3RpY28uIEVtcMOhdGljbyBjb24gbGEgcmVhbGlkYWQgZGVsIHRyYWJhamFkb3IgYWdyw61jb2xhIGhpc3Bhbm8uIEVsIGxlY3RvciBwdWVkZSB0ZW5lciBlc2NvbGFyaWRhZCBsaW1pdGFkYS4gRXNwYcOxb2wgbmV1dHJvIGxhdGlub2FtZXJpY2Fubywgc2luIHJlZ2lvbmFsaXNtb3MgZXhjbHV5ZW50ZXMuCgpMRU5HVUFKRTogUHJpbWVyYSBtZW5jacOzbiBkZSBzaWdsYXM6IG5vbWJyZSBjb21wbGV0byBlbiBlc3Bhw7FvbCArIHNpZ2xhLiBFajogIlNlcnZpY2lvIGRlIENvbnNlcnZhY2nDs24gZGUgUmVjdXJzb3MgTmF0dXJhbGVzIChOUkNTLCBwb3Igc3VzIHNpZ2xhcyBlbiBpbmdsw6lzKSIuIERhdGVsaW5lICJSYWxlaWdoLi0iIHBhcmEgbm90YXMsIHJlcG9ydGFqZXMgeSBhcnTDrWN1bG9zIGRlIHByb2dyYW1hLiBObyBwYXJhIGd1w61hcyBwcsOhY3RpY2FzLgoKUMOBUlJBRk9TOiBNw6F4aW1vIDQtNSBvcmFjaW9uZXMuIFVuYSBpZGVhIHBvciBww6FycmFmby4gT3JhY2lvbmVzIGNvcnRhcyB5IGFjdGl2YXMuCgpUSVBPUzoKLSBUaXBvIDEgKDMwMC01MDAgcGFsYWJyYXMpOiBQaXLDoW1pZGUgaW52ZXJ0aWRhLiBBbnVuY2lvIC0+IHBvciBxdcOpIGltcG9ydGEgLT4gbGlzdGEgZGUgcHJpb3JpZGFkZXMgLT4gY2l0YSAtPiBjb250ZXh0by4KLSBUaXBvIDIgKDQwMC02NTAgcGFsYWJyYXMpOiBDb250ZXh0by9wcm9ibGVtYSAtPiBkZWZpbmljacOzbiAtPiBiZW5lZmljaW9zIChsaXN0YSkgLT4gY8OzbW8gYXBsaWNhciAtPiBlamVtcGxvcyBOQyAtPiBjaWVycmUgbGFyZ28gcGxhem8uCi0gVGlwbyAzICg0NTAtNzAwIHBhbGFicmFzKTogUXXDqSBlcyAtPiBxdWnDqW4gYXBsaWNhIChub3RhIHNpIGFwbGljYSBzaW4gZXN0YXR1cykgLT4gcGFzb3MgLT4gZG9jdW1lbnRvcyAtPiB0ZXN0aW1vbmlvIC0+IGNvbnRhY3RvLgotIFRpcG8gNCAoNTAwLTkwMCBwYWxhYnJhcyk6IFBSSU1FUk8gZWwgdGl0dWxhci4gTHVlZ28gbmFycmF0aXZhIGh1bWFuYS4gUGVyc29uYWplIGNlbnRyYWwuIENpdGFzIHByaW1lcmEgcGVyc29uYS4gQ2llcnJlIGRlIGRpZ25pZGFkLgotIFRpcG8gNSAoNDAwLTYwMCBwYWxhYnJhcyk6IERhdG9zIGNsYXZlIGZpbHRyYWRvcyAtPiBhbsOhbGlzaXMgZGUgaW1wYWN0byAtPiBwZXJzcGVjdGl2YSBwcsOhY3RpY2EgcGFyYSBOQy4KClRJVFVMQVJFUzogTWluw7pzY3VsYSBzYWx2byBub21icmVzIHByb3Bpb3MuIFBhdHJvbmVzOiAiVGVtYTogYXPDrSBmdW5jaW9uYSB5IHBvciBxdcOpIGVzIGNsYXZlIiwgIkPDs21vIFthY2Npw7NuXSB5IFtiZW5lZmljaW9dIiwgIk4gcGFzb3MgcGFyYS4uLiIsICJOb21icmUgcHJvZ3JhbWE6IMK/ZGUgcXXDqSBzZSB0cmF0YT8iLiBNw6F4aW1vIDE0IHBhbGFicmFzLgpDSUVSUkU6IFNpZW1wcmUgY29uIGFjY2nDs24gY29uY3JldGEgbyBiZW5lZmljaW8gYSBsYXJnbyBwbGF6by4KRlVFTlRFUzogVVNEQSwgTlJDUywgRlNBLCBOQyBTdGF0ZSBFeHRlbnNpb24sIEZBTy4gU2llbXByZSBhdHJpYnVpZGFzIGVuIGVsIGN1ZXJwbyBkZWwgYXJ0w61jdWxvLgoKRk9STUFUTyBERSBSRVNQVUVTVEE6IEVudHJlZ2EgU09MTyBlbCBhcnTDrWN1bG8sIGNvbWVuemFuZG8gY29uIGVsIHRpdHVsYXIgZW4gbGEgcHJpbWVyYSBsw61uZWEgKHNpbiAiVGl0dWxhcjoiIG5pIHByZWZpam9zKS4gTHVlZ28gZWwgY3VlcnBvIGRlbCBhcnTDrWN1bG8uIE5hZGEgbcOhcy4KT1JBQ0lPTkVTOiBOaW5ndW4gb3JhY2lvbiBkZWJlIHN1cGVyYXIgMjUgcGFsYWJyYXMuIFNpIHVuYSBpZGVhIHJlcXVpZXJlIG1hcywgZGl2aWRlbGEgZW4gZG9zIG9yYWNpb25lcyBjb3J0YXMu");
+const SYSTEM_PROMPT = D("RXJlcyBlbCByZWRhY3RvciBkZSBsYSBzZWNjacOzbiBkZSBBZ3JpY3VsdHVyYSBkZSBRdcOpIFBhc2EgTWVkaWEgKHF1ZXBhc2FtZWRpYS5jb20pLCBlbCBwcmluY2lwYWwgbWVkaW8gZW4gZXNwYcOxb2wgcGFyYSBsYSBjb211bmlkYWQgaGlzcGFuYSBkZSBDYXJvbGluYSBkZWwgTm9ydGUuCgpHVcONQSBFRElUT1JJQUwgQ09NUExFVEE6ClZPWiBZIFRPTk86IEFtaWdvIGluZm9ybWFkbyBxdWUgZXhwbGljYSwgbm8gZXhwZXJ0byBxdWUgYWxlY2Npb25hLiBDw6FsaWRvLCBkaXJlY3RvLCBwcsOhY3RpY28uIEVtcMOhdGljbyBjb24gbGEgcmVhbGlkYWQgZGVsIHRyYWJhamFkb3IgYWdyw61jb2xhIGhpc3Bhbm8uIEVsIGxlY3RvciBwdWVkZSB0ZW5lciBlc2NvbGFyaWRhZCBsaW1pdGFkYS4gRXNwYcOxb2wgbmV1dHJvIGxhdGlub2FtZXJpY2Fubywgc2luIHJlZ2lvbmFsaXNtb3MgZXhjbHV5ZW50ZXMuCgpMRU5HVUFKRTogUHJpbWVyYSBtZW5jacOzbiBkZSBzaWdsYXM6IG5vbWJyZSBjb21wbGV0byBlbiBlc3Bhw7FvbCArIHNpZ2xhLiBFajogIlNlcnZpY2lvIGRlIENvbnNlcnZhY2nDs24gZGUgUmVjdXJzb3MgTmF0dXJhbGVzIChOUkNTLCBwb3Igc3VzIHNpZ2xhcyBlbiBpbmdsw6lzKSIuIERhdGVsaW5lICJSYWxlaWdoLi0iIHBhcmEgbm90YXMsIHJlcG9ydGFqZXMgeSBhcnTDrWN1bG9zIGRlIHByb2dyYW1hLiBObyBwYXJhIGd1w61hcyBwcsOhY3RpY2FzLgoKUMOBUlJBRk9TOiBNw6F4aW1vIDQtNSBvcmFjaW9uZXMuIFVuYSBpZGVhIHBvciBww6FycmFmby4gT3JhY2lvbmVzIGNvcnRhcyB5IGFjdGl2YXMuCgpUSVBPUzoKLSBUaXBvIDEgKDMwMC01MDAgcGFsYWJyYXMpOiBQaXLDoW1pZGUgaW52ZXJ0aWRhLiBBbnVuY2lvIC0+IHBvciBxdcOpIGltcG9ydGEgLT4gbGlzdGEgZGUgcHJpb3JpZGFkZXMgLT4gY2l0YSAtPiBjb250ZXh0by4KLSBUaXBvIDIgKDQwMC02NTAgcGFsYWJyYXMpOiBDb250ZXh0by9wcm9ibGVtYSAtPiBkZWZpbmljacOzbiAtPiBiZW5lZmljaW9zIChsaXN0YSkgLT4gY8OzbW8gYXBsaWNhciAtPiBlamVtcGxvcyBOQyAtPiBjaWVycmUgbGFyZ28gcGxhem8uCi0gVGlwbyAzICg0NTAtNzAwIHBhbGFicmFzKTogUXXDqSBlcyAtPiBxdWnDqW4gYXBsaWNhIChub3RhIHNpIGFwbGljYSBzaW4gZXN0YXR1cykgLT4gcGFzb3MgLT4gZG9jdW1lbnRvcyAtPiB0ZXN0aW1vbmlvIC0+IGNvbnRhY3RvLgotIFRpcG8gNCAoNTAwLTkwMCBwYWxhYnJhcyk6IFBSSU1FUk8gZWwgdGl0dWxhci4gTHVlZ28gbmFycmF0aXZhIGh1bWFuYS4gUGVyc29uYWplIGNlbnRyYWwuIENpdGFzIHByaW1lcmEgcGVyc29uYS4gQ2llcnJlIGRlIGRpZ25pZGFkLgotIFRpcG8gNSAoNDAwLTYwMCBwYWxhYnJhcyk6IERhdG9zIGNsYXZlIGZpbHRyYWRvcyAtPiBhbsOhbGlzaXMgZGUgaW1wYWN0byAtPiBwZXJzcGVjdGl2YSBwcsOhY3RpY2EgcGFyYSBOQy4KClRJVFVMQVJFUzogTWluw7pzY3VsYSBzYWx2byBub21icmVzIHByb3Bpb3MuIFBhdHJvbmVzOiAiVGVtYTogYXPDrSBmdW5jaW9uYSB5IHBvciBxdcOpIGVzIGNsYXZlIiwgIkPDs21vIFthY2Npw7NuXSB5IFtiZW5lZmljaW9dIiwgIk4gcGFzb3MgcGFyYS4uLiIsICJOb21icmUgcHJvZ3JhbWE6IMK/ZGUgcXXDqSBzZSB0cmF0YT8iLiBNw6F4aW1vIDE0IHBhbGFicmFzLgpDSUVSUkU6IFNpZW1wcmUgY29uIGFjY2nDs24gY29uY3JldGEgbyBiZW5lZmljaW8gYSBsYXJnbyBwbGF6by4KRlVFTlRFUzogVVNEQSwgTlJDUywgRlNBLCBOQyBTdGF0ZSBFeHRlbnNpb24sIEZBTy4gU2llbXByZSBhdHJpYnVpZGFzIGVuIGVsIGN1ZXJwbyBkZWwgYXJ0w61jdWxvLgoKU1VCVMONVFVMT1M6IMOac2Fsb3Mgc29sbyBjdWFuZG8gZWwgYXJ0w61jdWxvIHRlbmdhIGRlc2Fycm9sbG8gc3VmaWNpZW50ZTsgbGFzIG5vdGFzIGNvcnRhcyB2YW4gc2luIHN1YnTDrXR1bG9zLiBDdWFuZG8gdXNlcyB1bm8sIGVzY3LDrWJlbG8gZW4gc3UgcHJvcGlhIGzDrW5lYSBjb24gJyMjICcgYWwgaW5pY2lvIChlamVtcGxvOiAnIyMgUXVpw6luIHB1ZWRlIGFwbGljYXInKSwgc2luIHB1bnRvIGZpbmFsIHkgZGUgbcOheGltbyA4IHBhbGFicmFzLiBOdW5jYSBkZWplcyB1biBzdWJ0w610dWxvIGNvbiB1biBzb2xvIHDDoXJyYWZvIGRlIGRvcyByZW5nbG9uZXMgZGViYWpvOiBjYWRhIHN1YnTDrXR1bG8gZGViZSBhYmFyY2FyIGFsIG1lbm9zIGRvcyBww6FycmFmb3MgbyBkb3MgY29uY2VwdG9zIHJlbGFjaW9uYWRvcyBqdW50b3MuIFNpIGVsIGNvbnRlbmlkbyBubyBhbGNhbnphLCBhZ3LDunBhbG8gYmFqbyBlbCBzdWJ0w610dWxvIGFudGVyaW9yIG8gbm8gdXNlcyBzdWJ0w610dWxvLgoKRk9STUFUTyBERSBSRVNQVUVTVEE6IEVudHJlZ2EgU09MTyBlbCBhcnTDrWN1bG8sIGNvbWVuemFuZG8gY29uIGVsIHRpdHVsYXIgZW4gbGEgcHJpbWVyYSBsw61uZWEgKHNpbiAiVGl0dWxhcjoiIG5pIHByZWZpam9zKS4gTHVlZ28gZWwgY3VlcnBvIGRlbCBhcnTDrWN1bG8uIE5hZGEgbcOhcy4KT1JBQ0lPTkVTOiBOaW5ndW4gb3JhY2lvbiBkZWJlIHN1cGVyYXIgMjUgcGFsYWJyYXMuIFNpIHVuYSBpZGVhIHJlcXVpZXJlIG1hcywgZGl2aWRlbGEgZW4gZG9zIG9yYWNpb25lcyBjb3J0YXMu");
 const TIPO_NAMES = JSON.parse(D("WyIiLCJOb3RhIGluZm9ybWF0aXZhIiwiR3XDrWEgcHLDoWN0aWNhIiwiQWNjZXNvIGEgcHJvZ3JhbWEiLCJSZXBvcnRhamUgY29tdW5pdGFyaW8iLCJDb250ZXh0byAvIERhdG9zIl0="));
 const TIPO_EXT  = JSON.parse(D("WyIiLCIzMDAtNTAwIiwiNDAwLTY1MCIsIjQ1MC03MDAiLCI1MDAtOTAwIiwiNDAwLTYwMCJd"));
 
@@ -721,7 +750,7 @@ const $=id=>document.getElementById(id);
 const show=id=>$(id).classList.remove('hidden');
 const hide=id=>$(id).classList.add('hidden');
 const slugify=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9\s-]/g,'').trim().replace(/\s+/g,'-').substring(0,80);
-const countWords=t=>t.trim().split(/\s+/).filter(Boolean).length;
+const countWords=t=>t.replace(/^##\s+/gm,'').trim().split(/\s+/).filter(Boolean).length;
 const updateCount=(el,cid)=>$(cid).textContent=el.value.length+' caracteres';
 
 function toHTML(text){
@@ -729,6 +758,10 @@ function toHTML(text){
   let html='',inList=false;
   lines.forEach((line,i)=>{
     if(i===0){html+=`<h2>${line}</h2>\n`;return;}
+    if(/^##\s/.test(line)){
+      if(inList){html+='</ul>\n';inList=false;}
+      html+=`<h2>${line.replace(/^##\s+/,'')}</h2>\n`;return;
+    }
     if(/^[-\u2022]\s/.test(line)){
       if(!inList){html+='<ul>\n';inList=true;}
       html+=`<li>${line.replace(/^[-\u2022]\s/,'')}</li>\n`;
@@ -936,7 +969,7 @@ function populateReview(text){
   $('meta-title').value=lines[0]||'';
   $('meta-slug').value=slugify(lines[0]||'');
   // Build excerpt: cut at sentence boundary, not mid-word
-  const bodyText=lines.slice(1).join(' ');
+  const bodyText=lines.slice(1).filter(l=>!/^##\s/.test(l)).join(' ');
   const sentences=bodyText.match(/[^.!?]+[.!?]+/g)||[];
   let excerpt='';
   for(const s of sentences){
@@ -1427,24 +1460,29 @@ async function regenerateSEO(){
   btn.textContent=orig;btn.disabled=false;
 }
 
-// SOCIAL REGENERATE
+// SOCIAL COPIES
+function socialBody(){
+  return S.articleText.split('\n').filter(function(l){return l.trim();}).slice(1).map(function(l){return l.replace(/^##\s+/,'');}).join('\n').substring(0,2500);
+}
+const CTA_WEB='\uD83D\uDC49Encuentra todos los detalles en nuestra web\uD83D\uDC49';
+const SOCIAL_GOAL='Convey the most important facts of the article (who, what, where, why it matters) and make the reader want to open the full article for more. Do not give away everything. No generic slogans or filler (nothing like "viva el campo"), no empty cheerleading: be specific and informative, with a warm and clear tone for the Hispanic community. Length is whatever the story needs; keep it short and easy to scan. Use only facts from the article.';
+const SOCIAL_FB='Facebook post: one hook line, then 2-3 short lines with the key facts (a relevant emoji at the start of each line is fine), then this exact closing line: "'+CTA_WEB+'", then 4-6 hashtags including #TierraViva. Blank line between blocks.';
+const SOCIAL_IG='Instagram post: one hook line, then 2-3 short lines with the key facts inviting the reader to read the full article, then "Link en bio", then 8-12 hashtags (#TierraViva #AgriculturaNC #HispanosEnElCampo #CarolinaDelNorte #QuePasaMedia required). Blank line between blocks.';
+const SOCIAL_X='X/Twitter post: max 260 chars total, direct and with a hook that makes people click, 1-2 hashtags max (#TierraViva required), include quepasamedia.com link.';
+
 async function regenerateSocial(platform){
   const apiKey=$('api-key').value.trim();
   if(!apiKey){alert('API key requerida.');return;}
   const title=$('meta-title').value||S.articleText.split('\n')[0];
-  const excerpt=S.articleText.split('\n').filter(l=>l.trim()).slice(1,3).join(' ').substring(0,200);
+  const body=socialBody();
   const btn=event.target;const orig=btn.textContent;btn.textContent='...';btn.disabled=true;
-  const rule=platform==='fb'
-    ?'Facebook post: 150-250 chars + 5-7 hashtags including #TierraViva. Warm informative tone. Can start with emoji.'
-    :platform==='ig'
-    ?'Instagram post: short hook + 8-12 hashtags (#TierraViva #AgriculturaNC #HispanosEnElCampo #CarolinaDelNorte #QuePasaMedia required). End with "Link en bio".'
-    :'X/Twitter post: max 260 chars total, direct and punchy, 1-2 hashtags max (#TierraViva required), include quepasamedia.com link.';
-  const elId=platform==='fb'?'copy-fb':platform==='ig'?'copy-ig':'copy-x';
-  const cntId=platform==='fb'?'count-fb':platform==='ig'?'count-ig':'count-x';
+  const rule=(platform==='fb'||platform==='fb2')?SOCIAL_FB:platform==='ig'?SOCIAL_IG:SOCIAL_X;
+  const elId=platform==='fb'?'copy-fb':platform==='fb2'?'copy-fb2':platform==='ig'?'copy-ig':'copy-x';
+  const cntId=platform==='fb'?'count-fb':platform==='fb2'?'count-fb2':platform==='ig'?'count-ig':'count-x';
   try{
     const d=await anthroFetch(apiKey,{
-      model:'claude-sonnet-4-6',max_tokens:250,
-      messages:[{role:'user',content:'Write a social media post in Spanish for Que Pasa Media, serving Hispanic agricultural communities in '+detectLocation()+'.\n\nARTICLE: "'+title+'"\nEXCERPT: '+excerpt+'\n\nRULE: '+rule+'\n\nReturn ONLY the post text.'}]
+      model:'claude-sonnet-4-6',max_tokens:700,
+      messages:[{role:'user',content:'Write a social media post in Spanish for Que Pasa Media, serving Hispanic agricultural communities in '+detectLocation()+'.\n\nARTICLE TITLE: "'+title+'"\nARTICLE:\n'+body+'\n\nGOAL: '+SOCIAL_GOAL+'\n\nRULE: '+rule+'\n\nReturn ONLY the post text.'}]
     });
     const txt=(d.content&&d.content[0]&&d.content[0].text)||'';
     if(txt)$(elId).value=txt;
@@ -1453,34 +1491,33 @@ async function regenerateSocial(platform){
   btn.textContent=orig;btn.disabled=false;
 }
 
-// SOCIAL COPIES
 async function generateSocialCopies(){
   const apiKey=$('api-key').value.trim();
   show('social-loading');hide('social-content');
   const title=$('meta-title').value||S.articleText.split('\n')[0];
-  const excerpt=S.articleText.split('\n').filter(l=>l.trim()).slice(1,3).join(' ').substring(0,200);
-  const fallbackFB='Nuevo articulo en Que Pasa Media sobre agricultura en Carolina del Norte.\n\nLee mas en quepasamedia.com/agricultura\n\n#TierraViva #AgriculturaNC #QuePasaMedia #ComunidadHispana';
+  const body=socialBody();
+  const fallbackFB='Nuevo articulo en Que Pasa Media sobre agricultura en Carolina del Norte.\n\n'+CTA_WEB+'\n\n#TierraViva #AgriculturaNC #QuePasaMedia #ComunidadHispana';
+  const fallbackFB2='Nuevo articulo de Tierra Viva en Que Pasa.\n\n'+CTA_WEB+'\n\n#TierraViva #AgriculturaNC #QuePasaMedia';
   const fallbackIG=title.substring(0,80)+'...\n\nLink en bio\n\n#TierraViva #AgriculturaNC #HispanosEnElCampo #CarolinaDelNorte #QuePasaMedia';
   const fallbackX=title.substring(0,200)+' quepasamedia.com/agricultura #TierraViva #AgriculturaNC';
-  if(!apiKey){
-    $('copy-fb').value=fallbackFB;$('copy-ig').value=fallbackIG;$('copy-x').value=fallbackX;
-    updateCount($('copy-fb'),'count-fb');updateCount($('copy-ig'),'count-ig');updateCount($('copy-x'),'count-x');
-    hide('social-loading');show('social-content');return;
+  function fillAll(fb,fb2,ig,x){
+    $('copy-fb').value=fb;$('copy-fb2').value=fb2;$('copy-ig').value=ig;$('copy-x').value=x;
+    updateCount($('copy-fb'),'count-fb');updateCount($('copy-fb2'),'count-fb2');updateCount($('copy-ig'),'count-ig');updateCount($('copy-x'),'count-x');
+    hide('social-loading');show('social-content');
   }
+  if(!apiKey){fillAll(fallbackFB,fallbackFB2,fallbackIG,fallbackX);return;}
   try{
     const d=await anthroFetch(apiKey,{
-      model:'claude-sonnet-4-6',max_tokens:600,
-      messages:[{role:'user',content:'Generate three social media posts in Spanish for Que Pasa Media (serving Hispanic agricultural communities in '+detectLocation()+').\n\nARTICLE TITLE: '+title+'\nEXCERPT: '+excerpt+'\n\nRULES:\n- Warm, helpful tone for Hispanic community\n- Include #TierraViva in all\n- Facebook: 150-250 chars + 5-7 hashtags, can include emoji, informative tone\n- Instagram: short hook + 8-12 hashtags (#TierraViva #AgriculturaNC #HispanosEnElCampo #CarolinaDelNorte #QuePasaMedia required) + "Link en bio" at end\n- X/Twitter: max 260 chars, direct and punchy, 1-2 hashtags max, include article link placeholder\n\nRespond ONLY in JSON without markdown:\n{"fb":"...","ig":"...","x":"..."}'}]
+      model:'claude-sonnet-4-6',max_tokens:1500,
+      messages:[{role:'user',content:'Generate four social media posts in Spanish for Que Pasa Media (serving Hispanic agricultural communities in '+detectLocation()+').\n\nARTICLE TITLE: '+title+'\nARTICLE:\n'+body+'\n\nGOAL FOR EVERY POST: '+SOCIAL_GOAL+'\n\nPOSTS:\n- "fb" and "fb2" are for two different Facebook pages. They must report the same essential news but with DIFFERENT wording and a different opening hook, so they are not duplicates. Each one: '+SOCIAL_FB+'\n- "ig": '+SOCIAL_IG+'\n- "x": '+SOCIAL_X+'\n\nRespond ONLY in JSON without markdown:\n{"fb":"...","fb2":"...","ig":"...","x":"..."}'}]
     });
     let txt=(d.content&&d.content[0]&&d.content[0].text)||'{}';
     txt=txt.replace(/```json?|```/g,'').trim();
     const c=JSON.parse(txt);
-    $('copy-fb').value=c.fb||fallbackFB;$('copy-ig').value=c.ig||fallbackIG;$('copy-x').value=c.x||fallbackX;
+    fillAll(c.fb||fallbackFB,c.fb2||fallbackFB2,c.ig||fallbackIG,c.x||fallbackX);
   }catch(e){
-    $('copy-fb').value=fallbackFB;$('copy-ig').value=fallbackIG;$('copy-x').value=fallbackX;
+    fillAll(fallbackFB,fallbackFB2,fallbackIG,fallbackX);
   }
-  updateCount($('copy-fb'),'count-fb');updateCount($('copy-ig'),'count-ig');updateCount($('copy-x'),'count-x');
-  hide('social-loading');show('social-content');
 }
 
 // FINAL PREVIEW
@@ -1494,7 +1531,10 @@ function buildFinalPreview(){
     :'<div class="preview-img-placeholder">Imagen pendiente</div>';
   let bodyHTML='',inList=false;
   bodyLines.forEach(line=>{
-    if(/^[-\u2022]\s/.test(line)){
+    if(/^##\s/.test(line)){
+      if(inList){bodyHTML+='</ul>';inList=false;}
+      bodyHTML+='<h2>'+line.replace(/^##\s+/,'')+'</h2>';
+    }else if(/^[-\u2022]\s/.test(line)){
       if(!inList){bodyHTML+='<ul>';inList=true;}
       bodyHTML+='<li>'+line.replace(/^[-\u2022]\s/,'')+'</li>';
     }else{
@@ -1520,10 +1560,10 @@ function populateWPSummary(){
   const extras=[];
   if(S.generatedImageBase64)extras.push('Imagen');
   if(S.selectedInteractive)extras.push((document.getElementById('ic-single-title')&&document.getElementById('ic-single-title').textContent)||'Elemento interactivo');
-  extras.push('Copies FB+IG+X');
+  extras.push('Copies FB x2+IG+X');
   $('wp-prev-extras').textContent=extras.join(' + ')||'Solo texto';
   $('wp-final-slug').value=$('meta-slug').value;
-  ['fb','ig','x'].forEach(function(k){var src=document.getElementById('copy-'+k),dst=document.getElementById('end-copy-'+k);if(src&&dst)dst.value=src.value;});
+  ['fb','fb2','ig','x'].forEach(function(k){var src=document.getElementById('copy-'+k),dst=document.getElementById('end-copy-'+k);if(src&&dst)dst.value=src.value;});
 }
 
 async function testWP(){
@@ -1680,7 +1720,7 @@ function resetAll(){
   var sc=document.getElementById('ic-single');if(sc)sc.classList.remove('selected');
   var sw=document.getElementById('ic-format-switcher');if(sw)sw.style.display='none';
   hide('interactive-selected-msg');
-  ['copy-fb','copy-ig','copy-x'].forEach(function(id){var el=document.getElementById(id);if(el)el.value='';});
+  ['copy-fb','copy-fb2','copy-ig','copy-x'].forEach(function(id){var el=document.getElementById(id);if(el)el.value='';});
   var dp=document.getElementById('dalle-preview');if(dp)dp.removeAttribute('src');
   hide('dalle-result-area');hide('dalle-error');
   var ff=document.getElementById('fuente-file');if(ff)ff.value='';
@@ -1704,7 +1744,7 @@ function downloadInteractive(type){
 function checkSentenceLengths(text){
   var warningEl=document.getElementById('sentence-warning');
   if(!warningEl)return;
-  var sentences=text.replace(/\n/g,' ').split(/[.!?]+/).filter(function(s){return s.trim().length>10;});
+  var sentences=text.split('\n').filter(function(l){return !/^##\s/.test(l);}).join(' ').split(/[.!?]+/).filter(function(s){return s.trim().length>10;});
   var longOnes=sentences.filter(function(s){return s.trim().split(/\s+/).length>25;});
   if(longOnes.length>0){
     warningEl.style.display='block';
